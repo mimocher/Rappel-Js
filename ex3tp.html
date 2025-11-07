@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+
+<script> 
+class Product {
+  constructor(name, price, category) {
+    this.name = name;
+    this.price = price;
+    this.category = category;
+  }
+}
+
+class Store {
+  constructor() {
+    this.inventory = [];
+  }
+
+  addProduct(product) {
+    this.inventory.push(product);
+  }
+
+  filterByCategory(category) {
+    return this.inventory.filter(product => product.category === category);
+  }
+
+  calculateTotalInventoryValue() {
+    let total = 0;
+    for (let p of this.inventory) {
+      total += p.price;
+    }
+    return total;
+  }
+
+  displayInventory() {
+    document.write("<b>Détails Produits :</b><br>");
+    this.inventory.forEach(product => {
+      document.write(`Nom : ${product.name} — Catégorie : ${product.category} — Prix : ${product.price} DH<br>`);
+    });
+  }
+
+  searchByName(name) {
+    return this.inventory.filter(product =>
+      product.name.toLowerCase().includes(name.toLowerCase())
+    );
+  }
+
+  filterByPrice(min, max) {
+    return this.inventory.filter(product =>
+      product.price >= min && product.price <= max
+    );
+  }
+}
+
+const store = new Store();
+store.addProduct(new Product("Laptop", 8000, "Électronique"));
+store.addProduct(new Product("Smartphone", 5000, "Électronique"));
+store.addProduct(new Product("Chaussures", 400, "Mode"));
+store.addProduct(new Product("T-shirt", 150, "Mode"));
+
+document.write("<h3>Inventaire complet :</h3>");
+store.displayInventory();
+
+let electronics = store.filterByCategory("Électronique");
+document.write("<h3>Produits Électronique :</h3>");
+electronics.forEach(item => {
+  document.write(`${item.name} : ${item.price} DH<br>`);
+});
+
+document.write("<h3>Valeur totale de l'inventaire :</h3>");
+document.write(store.calculateTotalInventoryValue() + " DH<br>");
+
+let search = store.searchByName("la");
+document.write("<h3>Produits contenant 'laptop' :</h3>");
+search.forEach(item => {
+  document.write(item.name + "<br>");
+});
+
+let priceRange = store.filterByPrice(50, 200);
+document.write("<h3>Produits entre 100DH et 200DH :</h3>");
+priceRange.forEach(item => {
+  document.write(`${item.name} : ${item.price} DH<br>`);
+});
+</script>
+
+</body>
+</html>

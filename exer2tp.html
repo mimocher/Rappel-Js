@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+</head>
+<body>
+ 
+  <script> 
+   class Book {
+    constructor(title, author, year) {
+        this.title = title;
+        this.author = author;
+        this.year = year;
+    }
+}
+class Library {
+    constructor() {
+        this.books = [];
+    }
+
+  addBook(book) {
+        this.books.push(book);
+    }
+ findBooksByAuthor(author) {
+        return this.books.filter(book => book.author === author);
+    }
+
+displaySummary() {
+    for (let book of this.books) {
+        console.log(book.title + " Ecrit par " + book.author);
+    }
+}
+    countBooksByAuthor(author) {
+        return this.books.filter(book => book.author === author).length;
+    }
+    removeBook(title) {
+        this.books = this.books.filter(book => book.title !== title);
+    }
+
+}
+ let library = new Library();
+        library.addBook(new Book("Le Jardin des sortilèges", "Ahmed Sefrioui", 1989));
+        library.addBook(new Book("Animal Farm", "George Orwell", 1945));
+        library.addBook(new Book("Boites a merveilles", "Ahmed Sefrioui", 1954));
+        library.addBook(new Book("Harry Potter", "J.K. Rowling", 1997));
+        library.addBook(new Book("Dune", "Frank Herbert", 1965));
+
+        document.write("<h3>Tous les livres :</h3>");
+        library.displaySummary();
+
+        let sefriouibooks= library.findBooksByAuthor("Ahmed Sefrioui");
+        document.write("<h3>Livres de Ahmed sefrioui :</h3>");
+        sefriouibooks.forEach(b => document.write(b.title + "<br>"));
+
+        let count = library.countBooksByAuthor("Ahmed Sefrioui");
+        document.write("<h3>Nombre de livres de Ahmed Sefrioui :</h3>");
+        document.write(count + " livres<br>");
+
+        library.removeBook("Harry Potter");
+        document.write("<h3>Après suppression de Harry Potter :</h3>");
+        library.displaySummary();
+
+
+
+  
+
+
+  </script>
+</body>
+</html>
